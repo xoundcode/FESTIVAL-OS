@@ -38,7 +38,18 @@ import {
   Legend
 } from 'recharts';
 
-// Preset dataset bawaan untuk eksplorasi akademik
+/**
+ * Modul Simulasi CPU Scheduling FESTIVAL-OS
+ * Analogi: Penjadwalan giliran tampil musisi/band di Panggung Utama (CPU Core)
+ * dengan antrean Backstage (Ready Queue) dan visualisasi Gantt Chart.
+ *
+ * Rumus metrik utama:
+ * - Turnaround Time (TAT) = Completion Time (CT) - Arrival Time (AT)
+ * - Waiting Time (WT) = Turnaround Time (TAT) - Burst Time (BT)
+ * - Response Time (RT) = Waktu pertama kali mendapat akses CPU - Arrival Time (AT)
+ */
+
+// Preset dataset bawaan untuk eksplorasi akademik dan skenario demo presentasi
 const PRESET_DATASETS = {
   default: [
     { id: 'P1', name: 'Sheila On 7', arrivalTime: 0, burstTime: 6, priority: 2 },
@@ -72,6 +83,16 @@ const PRESET_DATASETS = {
     { id: 'P3', name: 'Stage Act Gamma', arrivalTime: 2, burstTime: 4, priority: 1 },
     { id: 'P4', name: 'Stage Act Delta', arrivalTime: 3, burstTime: 4, priority: 3 },
   ]
+};
+
+// Ringkasan singkat karakteristik tiap algoritma untuk panduan cepat saat simulasi/presentasi
+const ALGORITHM_NOTES = {
+  FCFS: 'Non-preemptive berdasarkan urutan kedatangan (Arrival Time). Mudah diimplementasikan, namun berpotensi memicu Convoy Effect.',
+  SJF: 'Non-preemptive memilih proses dengan Burst Time terpendek di antrean siap; meminimalkan rata-rata waktu tunggu untuk set statis.',
+  SRTF: 'Versi preemptive dari SJF: jika ada proses baru datang dengan sisa waktu lebih singkat, CPU dapat beralih.',
+  PRIORITY: 'Non-preemptive berdasarkan prioritas (angka kecil = prioritas lebih tinggi); proses selesai dulu sebelum berpindah.',
+  PRIORITY_P: 'Preemptive berbasis prioritas: penampil berprioritas lebih tinggi (misal Headliner prio 1) dapat mengambil alih panggung.',
+  RR: 'Preemptive berbasis Time Quantum: tiap proses mendapat jatah waktu maksimal sesuai Quantum sebelum giliran berputar.',
 };
 
 export default function CpuSchedulerPage() {
@@ -117,7 +138,7 @@ export default function CpuSchedulerPage() {
     }
   }, [selectedAlgo, processes, quantum]);
 
-  // Hitung komparasi kelima algoritma untuk Recharts
+  // Hitung komparasi seluruh algoritma untuk Recharts
   const comparisonData = useMemo(() => {
     return compareAllAlgorithms(processes, quantum);
   }, [processes, quantum]);
@@ -194,9 +215,9 @@ export default function CpuSchedulerPage() {
 
   const handleAddProcess = (e) => {
     e.preventDefault();
-    const at = Math.max(0, parseInt(newAT, 10) || 0);
-    const bt = Math.max(1, parseInt(newBT, 10) || 1);
-    const prio = Math.max(1, parseInt(newPriority, 10) || 1);
+    const at = Math.min(30, Math.max(0, parseInt(newAT, 10) || 0));
+    const bt = Math.min(30, Math.max(1, parseInt(newBT, 10) || 1));
+    const prio = Math.min(4, Math.max(1, parseInt(newPriority, 10) || 1));
     const nextIndex = processes.length + 1;
     const name = newName.trim() || `${isFestival ? 'Band' : 'Process'} ${nextIndex}`;
 
@@ -251,7 +272,7 @@ export default function CpuSchedulerPage() {
             {labels.cpu}
           </h1>
           <p className="font-body text-xs sm:text-sm text-[#dec0b9] max-w-3xl leading-relaxed">
-            Eksplorasi deterministik 6 algoritma penjadwalan CPU: FCFS, SJF (Non-Preemptive & Preemptive/SRTF), Priority (Non-Preemptive & Preemptive), serta Round Robin. Amati peralihan penampil (context-switch), antrean backstage, live Gantt chart, serta bandingkan efisiensi waktu tunggu (AWT) secara real-time.
+            Eksplorasi deterministik 6 algoritma penjadwalan CPU: FCFS, SJF (Non-Preemptive &amp; Preemptive/SRTF), Priority (Non-Preemptive &amp; Preemptive), serta Round Robin. Amati peralihan penampil (context-switch), antrean backstage, live Gantt chart, serta bandingkan efisiensi waktu tunggu (AWT) secara real-time.
           </p>
         </div>
 
@@ -408,6 +429,14 @@ export default function CpuSchedulerPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Ringkasan Singkat Karakteristik Algoritma Aktif */}
+      <div className="px-4 py-2.5 bg-[#16161b] border border-[#262424] rounded-sm flex items-start sm:items-center gap-2.5 font-mono text-[11px] text-[#dec0b9]">
+        <span className="px-2 py-0.5 rounded-sm bg-[#201f21] border border-[#262424] text-[#cfa07e] font-bold shrink-0">
+          {selectedAlgo}
+        </span>
+        <span className="leading-relaxed">{ALGORITHM_NOTES[selectedAlgo]}</span>
       </div>
 
       {/* 3. MAIN DASHBOARD SPLIT GRID (Col 8 Left, Col 4 Right) */}
@@ -667,7 +696,7 @@ export default function CpuSchedulerPage() {
                   {isFestival ? 'Rundown Penampil Festival (Process Table)' : 'Process Control Block (PCB Table)'}
                 </h3>
                 <p className="font-mono text-[11px] text-[#a68b85] mt-0.5">
-                  Aturan: Priority angka kecil = Prioritas panggung lebih tinggi (Prio 1 = Headliner).
+                  Aturan: Priority angka kecil = Prioritas panggung lebih tinggi (Prio 1 = Headliner). TAT = CT - AT | WT = TAT - BT.
                 </p>
               </div>
 
@@ -720,6 +749,9 @@ export default function CpuSchedulerPage() {
                     <th className="py-2.5 px-3">Selesai (CT)</th>
                     <th className="py-2.5 px-3">TAT (CT - AT)</th>
                     <th className="py-2.5 px-3">WT (TAT - BT)</th>
+                    {simulationResult.processResults[0]?.responseTime !== undefined && (
+                      <th className="py-2.5 px-3">RT</th>
+                    )}
                     <th className="py-2.5 pr-4 pl-2 text-right">Aksi</th>
                   </tr>
                 </thead>
@@ -748,6 +780,9 @@ export default function CpuSchedulerPage() {
                         <td className="py-2.5 px-3 text-[#f5efe6]">{p.completionTime}s</td>
                         <td className="py-2.5 px-3 text-[#cfa07e] font-semibold">{p.turnaroundTime}s</td>
                         <td className="py-2.5 px-3 text-[#f47558] font-semibold">{p.waitingTime}s</td>
+                        {p.responseTime !== undefined && (
+                          <td className="py-2.5 px-3 text-[#dec0b9]">{p.responseTime}s</td>
+                        )}
                         <td className="py-2.5 pr-4 pl-2 text-right">
                           <button
                             onClick={() => handleDeleteProcess(p.id)}
@@ -765,56 +800,61 @@ export default function CpuSchedulerPage() {
             </div>
 
             {/* Quick Add Performer Bar */}
-            <form onSubmit={handleAddProcess} className="bg-[#121217] border border-[#262424] p-3 rounded-sm flex flex-col md:flex-row items-center gap-2.5">
-              <div className="flex items-center gap-1.5 w-full md:w-auto text-[#f5efe6] font-body text-xs font-semibold shrink-0">
-                <Plus size={16} className="text-[#f47558]" />
-                <span>Tambah Penampil:</span>
-              </div>
-              <input 
-                type="text"
-                placeholder={isFestival ? 'Nama Band / Musisi (e.g. Neon Wave)' : 'Process Name'}
-                value={newName}
-                onChange={e => setNewName(e.target.value)}
-                className="bg-[#1b1b1d] border border-[#262424] px-3 py-1.5 rounded-sm text-[#f5efe6] font-body text-xs flex-1 w-full outline-none focus:border-[#f47558] placeholder:text-[#a68b85]"
-              />
-              <input 
-                type="number"
-                min="0"
-                max="30"
-                value={newAT}
-                onChange={e => setNewAT(e.target.value)}
-                placeholder="AT (s)"
-                className="bg-[#1b1b1d] border border-[#262424] px-2.5 py-1.5 rounded-sm text-[#f5efe6] font-mono text-xs w-full md:w-20 outline-none focus:border-[#f47558]"
-                title="Arrival Time (Waktu Tiba)"
-              />
-              <input 
-                type="number"
-                min="1"
-                max="30"
-                value={newBT}
-                onChange={e => setNewBT(e.target.value)}
-                placeholder="BT (s)"
-                className="bg-[#1b1b1d] border border-[#262424] px-2.5 py-1.5 rounded-sm text-[#f5efe6] font-mono text-xs w-full md:w-20 outline-none focus:border-[#f47558]"
-                title="Burst Time (Durasi Tampil)"
-              />
-              <select
-                value={newPriority}
-                onChange={e => setNewPriority(e.target.value)}
-                className="bg-[#1b1b1d] border border-[#262424] px-2.5 py-1.5 rounded-sm text-[#f5efe6] font-mono text-xs w-full md:w-36 outline-none focus:border-[#f47558]"
-                title="Prioritas (1 = Tertinggi)"
-              >
-                <option value="1">Prio 1 (Headliner)</option>
-                <option value="2">Prio 2 (Support)</option>
-                <option value="3">Prio 3 (Regular)</option>
-                <option value="4">Prio 4 (Opening)</option>
-              </select>
-              <button 
-                type="submit"
-                className="w-full md:w-auto px-4 py-1.5 rounded-sm bg-[#f47558] text-[#0e0e10] font-mono text-xs font-bold hover:bg-[#ff8162] transition-all shrink-0"
-              >
-                + Sisipkan
-              </button>
-            </form>
+            <div className="space-y-1.5">
+              <form onSubmit={handleAddProcess} className="bg-[#121217] border border-[#262424] p-3 rounded-sm flex flex-col md:flex-row items-center gap-2.5">
+                <div className="flex items-center gap-1.5 w-full md:w-auto text-[#f5efe6] font-body text-xs font-semibold shrink-0">
+                  <Plus size={16} className="text-[#f47558]" />
+                  <span>Tambah Penampil:</span>
+                </div>
+                <input 
+                  type="text"
+                  placeholder={isFestival ? 'Nama Band / Musisi (e.g. Neon Wave)' : 'Process Name'}
+                  value={newName}
+                  onChange={e => setNewName(e.target.value)}
+                  className="bg-[#1b1b1d] border border-[#262424] px-3 py-1.5 rounded-sm text-[#f5efe6] font-body text-xs flex-1 w-full outline-none focus:border-[#f47558] placeholder:text-[#a68b85]"
+                />
+                <input 
+                  type="number"
+                  min="0"
+                  max="30"
+                  value={newAT}
+                  onChange={e => setNewAT(e.target.value)}
+                  placeholder="AT (s)"
+                  className="bg-[#1b1b1d] border border-[#262424] px-2.5 py-1.5 rounded-sm text-[#f5efe6] font-mono text-xs w-full md:w-20 outline-none focus:border-[#f47558]"
+                  title="Arrival Time (Waktu Tiba, 0-30s)"
+                />
+                <input 
+                  type="number"
+                  min="1"
+                  max="30"
+                  value={newBT}
+                  onChange={e => setNewBT(e.target.value)}
+                  placeholder="BT (s)"
+                  className="bg-[#1b1b1d] border border-[#262424] px-2.5 py-1.5 rounded-sm text-[#f5efe6] font-mono text-xs w-full md:w-20 outline-none focus:border-[#f47558]"
+                  title="Burst Time (Durasi Tampil, 1-30s)"
+                />
+                <select
+                  value={newPriority}
+                  onChange={e => setNewPriority(e.target.value)}
+                  className="bg-[#1b1b1d] border border-[#262424] px-2.5 py-1.5 rounded-sm text-[#f5efe6] font-mono text-xs w-full md:w-36 outline-none focus:border-[#f47558]"
+                  title="Prioritas (1 = Tertinggi)"
+                >
+                  <option value="1">Prio 1 (Headliner)</option>
+                  <option value="2">Prio 2 (Support)</option>
+                  <option value="3">Prio 3 (Regular)</option>
+                  <option value="4">Prio 4 (Opening)</option>
+                </select>
+                <button 
+                  type="submit"
+                  className="w-full md:w-auto px-4 py-1.5 rounded-sm bg-[#f47558] text-[#0e0e10] font-mono text-xs font-bold hover:bg-[#ff8162] transition-all shrink-0"
+                >
+                  + Sisipkan
+                </button>
+              </form>
+              <p className="font-mono text-[10px] text-[#a68b85] px-1">
+                Batas input: Arrival Time (0–30s), Burst Time (1–30s), Prioritas (1–4, angka lebih kecil = prioritas lebih tinggi).
+              </p>
+            </div>
           </div>
         </div>
 
@@ -981,7 +1021,7 @@ export default function CpuSchedulerPage() {
             <div className="p-3 rounded-sm bg-[#121217] border border-[#262424] flex items-start gap-2.5">
               <Info size={16} className="text-[#cfa07e] shrink-0 mt-0.5" />
               <p className="font-body text-xs text-[#dec0b9] leading-relaxed">
-                <strong className="text-[#f5efe6]">Konsep OS ke Panggung:</strong> Turnaround Time (TAT) merefleksikan total durasi dari artis tiba di backstage hingga mereka turun panggung setelah setlist selesai dimainkan. Waiting Time (WT) adalah durasi penantian tanpa panggung.
+                <strong className="text-[#f5efe6]">Konsep OS ke Panggung:</strong> Turnaround Time (TAT = CT - AT) merefleksikan total durasi dari artis tiba hingga selesai tampil, Waiting Time (WT = TAT - BT) adalah total waktu tunggu, dan Response Time (RT) mengukur jeda hingga pertama kali mendapat giliran panggung.
               </p>
             </div>
           </div>
