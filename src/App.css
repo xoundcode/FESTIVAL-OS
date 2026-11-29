@@ -1,0 +1,28 @@
+/* Nocturne Stage Custom Component Classes */
+.headline-festival {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.12em;
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(245, 237, 228, 0.1);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(245, 237, 228, 0.1);
+}
+
+.hairline-r {
+  border-right: 1px solid rgba(245, 237, 228, 0.1);
+}
+
+.hairline-l {
+  border-left: 1px solid rgba(245, 237, 228, 0.1);
+}
+
+.bg-stage-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}

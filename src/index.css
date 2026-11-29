@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #131315;
+  --color-surface-dim: #0e0e10;
+  --color-surface-bright: #39393b;
+  --color-surface-container-lowest: #0a0a0c;
+  --color-surface-container-low: #1b1b1d;
+  --color-surface-container: #201f21;
+  --color-surface-container-high: #2a2a2c;
+  --color-surface-container-highest: #353437;
+  --color-on-surface: #f5efe6;
+  --color-on-surface-variant: #dec0b9;
+  --color-primary: #f47558;
+  --color-primary-hover: #ff8162;
+  --color-primary-dim: #ffb4a3;
+  --color-primary-container: #671000;
+  --color-on-primary: #3d0600;
+  --color-secondary: #cfa07e;
+  --color-secondary-hover: #fab982;
+  --color-secondary-container: #683c0f;
+  --color-on-secondary: #4c2700;
+  --color-tertiary: #cdc5bd;
+  --color-tertiary-light: #e6ded5;
+  --color-error: #e25c50;
+  --color-error-dim: #ffb4ab;
+  --color-error-container: #3d1414;
+  --color-outline: #a68b85;
+  --color-outline-variant: #3a3a44;
+  --color-border-subtle: #262424;
+  --color-border-light: #363230;
+  --color-emerald-hit: #4ade80;
+
+  --font-headline: 'Oswald', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'Cinzel', serif;
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #0e0e10;
+    color: #f5efe6;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.01em;
+  }
+  body {
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #262424; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a44; }
+  ::selection { background-color: #f47558; color: #0e0e10; }
+}
+
+@layer utilities {
+  .font-headline { font-family: 'Oswald', sans-serif; }
+  .font-body { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .font-serif { font-family: 'Cinzel', serif; }
+
+  .headline-festival {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.12em;
+  }
+
+  .hairline-b { border-bottom: 1px solid rgba(245, 237, 228, 0.09); }
+  .hairline-t { border-top: 1px solid rgba(245, 237, 228, 0.09); }
+  .hairline-r { border-right: 1px solid rgba(245, 237, 228, 0.09); }
+  .hairline-l { border-left: 1px solid rgba(245, 237, 228, 0.09); }
+
+  .bg-stage-grid {
+    background-size: 32px 32px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+
+  .tracking-superwide { letter-spacing: 0.25em; }
+  .tracking-megawide { letter-spacing: 0.35em; }
+}
