@@ -1,3 +1,6 @@
+// Halaman Riwayat Simulasi
+// Daftar simulasi yang sudah disimpan: bisa difilter, dicari, diurutkan, dan di-export.
+
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -20,24 +23,7 @@ import {
 } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 
-export default function SimulationHistoryPage() {
-  const {
-    isFestival,
-    simulationHistory,
-    deleteSimulationHistory,
-    clearSimulationHistory,
-    resetToDefaultHistory,
-    exportHistoryJSON,
-    exportHistoryCSV,
-    exportHistoryReport
-  } = useAppContext();
-
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedModule, setSelectedModule] = useState('all');
-  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' | 'asc'
-  const [confirmClear, setConfirmClear] = useState(false);
-
-  // Module filter mapping
+  // ikon, rute, dan warna tiap modul
   const MODULE_ICONS = {
     cpu: Cpu,
     memory: Layers,
@@ -59,7 +45,27 @@ export default function SimulationHistoryPage() {
     disk: 'text-[#CFA07E] border-[#CFA07E]/30 bg-[#CFA07E]/10'
   };
 
-  // Filtered and sorted records
+export default function SimulationHistoryPage() {
+  const {
+    isFestival,
+    simulationHistory,
+    deleteSimulationHistory,
+    clearSimulationHistory,
+    resetToDefaultHistory,
+    exportHistoryJSON,
+    exportHistoryCSV,
+    exportHistoryReport
+  } = useAppContext();
+
+  // state buat pencarian, filter modul, urutan, dan konfirmasi hapus semua
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedModule, setSelectedModule] = useState('all');
+  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' | 'asc'
+  const [confirmClear, setConfirmClear] = useState(false);
+
+
+
+  // filter modul + pencarian, lalu diurutkan berdasarkan waktu
   const filteredHistory = useMemo(() => {
     return simulationHistory
       .filter(item => {
@@ -67,7 +73,7 @@ export default function SimulationHistoryPage() {
         const query = searchQuery.toLowerCase().trim();
         const matchesSearch =
           !query ||
-          item.algorithm.toLowerCase().includes(query) ||
+          (item.algorithm || '').toLowerCase().includes(query) ||
           (item.parameters && item.parameters.toLowerCase().includes(query)) ||
           (item.notes && item.notes.toLowerCase().includes(query)) ||
           (item.moduleTitle && item.moduleTitle.toLowerCase().includes(query));
@@ -80,7 +86,7 @@ export default function SimulationHistoryPage() {
       });
   }, [simulationHistory, selectedModule, searchQuery, sortOrder]);
 
-  // Statistics
+  // jumlah catatan per modul, buat kartu statistik di atas
   const stats = useMemo(() => {
     return {
       total: simulationHistory.length,
@@ -91,6 +97,7 @@ export default function SimulationHistoryPage() {
     };
   }, [simulationHistory]);
 
+  // hapus semua riwayat, lalu tutup kotak konfirmasi
   const handleClearAll = () => {
     clearSimulationHistory();
     setConfirmClear(false);
@@ -154,6 +161,7 @@ export default function SimulationHistoryPage() {
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Demo</span>
             </button>
+            {/* klik Kosongkan -> muncul konfirmasi dulu, baru hapus */}
             {confirmClear ? (
               <div className="flex items-center gap-1.5 p-1 bg-red-950/40 border border-red-500/40 rounded-sm">
                 <span className="text-[11px] font-mono text-red-400 px-1">Yakin hapus semua?</span>
@@ -226,7 +234,8 @@ export default function SimulationHistoryPage() {
             <button
               key={tab.id}
               onClick={() => setSelectedModule(tab.id)}
-              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all ${
+              aria-pressed={selectedModule === tab.id}
+              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all cursor-pointer ${
                 selectedModule === tab.id
                   ? 'bg-[#F47558] text-[#0E0E10] font-bold shadow-sm'
                   : 'bg-[#1B1B1D] text-zinc-400 hover:text-[#E6DED5] hover:bg-white/5 border border-white/5'
@@ -244,6 +253,7 @@ export default function SimulationHistoryPage() {
             <input
               type="text"
               placeholder="Cari algoritma, parameter, catatan..."
+              aria-label="Cari riwayat simulasi"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 text-xs font-mono bg-[#1B1B1D] border border-white/10 rounded-sm text-[#E6DED5] placeholder-zinc-600 focus:outline-none focus:border-[#F47558]/50"
@@ -252,6 +262,7 @@ export default function SimulationHistoryPage() {
 
           <select
             value={sortOrder}
+            aria-label="Urutkan riwayat"
             onChange={e => setSortOrder(e.target.value)}
             className="px-3 py-1.5 text-xs font-mono bg-[#1B1B1D] border border-white/10 rounded-sm text-zinc-300 focus:outline-none focus:border-[#F47558]/50"
           >
@@ -300,6 +311,7 @@ export default function SimulationHistoryPage() {
             const Icon = MODULE_ICONS[item.module] || History;
             const badgeClass = MODULE_COLORS[item.module] || 'text-zinc-400 border-white/10 bg-white/5';
             const targetRoute = MODULE_ROUTES[item.module] || '/dashboard';
+             // tanggal ditampilkan dalam format Indonesia
             const dateStr = new Date(item.timestamp).toLocaleString('id-ID', {
               dateStyle: 'medium',
               timeStyle: 'medium'
@@ -354,6 +366,7 @@ export default function SimulationHistoryPage() {
                   {/* Center-Right: Metrics Badge Grid */}
                   {item.metrics && Object.keys(item.metrics).length > 0 && (
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full p-5 bg-[#0E0E10] border border-white/5 rounded-sm">
+                      {/* tiap metrik jadi satu kotak kecil */}
                       {Object.entries(item.metrics).map(([key, val]) => (
                         <div key={key} className="space-y-0.5">
                           <span className="text-[9px] font-mono text-zinc-500 block truncate" title={key}>
@@ -382,6 +395,7 @@ export default function SimulationHistoryPage() {
                       onClick={() => deleteSimulationHistory(item.id)}
                       className="p-2 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-sm transition-colors"
                       title="Hapus rekaman ini"
+                      aria-label="Hapus rekaman ini"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
