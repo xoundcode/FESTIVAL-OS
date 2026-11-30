@@ -83,15 +83,15 @@ export default function PerformanceComparisonPage() {
   const [memPresetKey, setMemPresetKey] = useState('default');
   const [memFrameCount, setMemFrameCount] = useState(4);
   const memComparisonData = useMemo(() => {
-    const list = PRESET_REFERENCE_STRINGS[memPresetKey] || PRESET_REFERENCE_STRINGS.default;
-    return comparePageReplacement(list, memFrameCount);
+    const deretReferensi = PRESET_REFERENCE_STRINGS[memPresetKey] || PRESET_REFERENCE_STRINGS.default;
+    return comparePageReplacement(deretReferensi, memFrameCount);
   }, [memPresetKey, memFrameCount]);
 
   // disk Benchmark State
   const [diskPresetKey, setDiskPresetKey] = useState('default');
   const diskComparisonData = useMemo(() => {
-    const p = PRESET_DISK_SCENARIOS[diskPresetKey] || PRESET_DISK_SCENARIOS.default;
-    return compareAllDiskAlgorithms(p.requests, p.initialHead, p.direction, p.maxTrack);
+    const skenario = PRESET_DISK_SCENARIOS[diskPresetKey] || PRESET_DISK_SCENARIOS.default;
+    return compareAllDiskAlgorithms(skenario.requests, skenario.initialHead, skenario.direction, skenario.maxTrack);
   }, [diskPresetKey]);
 
   // export full benchmark summary JSON
@@ -116,13 +116,13 @@ export default function PerformanceComparisonPage() {
       }
     };
 
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
-    const a = document.createElement('a');
-    a.href = dataStr;
-    a.download = `festivalos-benchmark-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    const dataUrl = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+    const linkUnduh = document.createElement('a');
+    linkUnduh.href = dataUrl;
+    linkUnduh.download = `festivalos-benchmark-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(linkUnduh);
+    linkUnduh.click();
+    linkUnduh.remove();
     showToast('Laporan komparasi performa berhasil di-export ke JSON');
   };
 
