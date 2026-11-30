@@ -186,6 +186,7 @@ export default function PerformanceComparisonPage() {
               <button
                 key={tab.key}
                 onClick={() => setActiveModule(tab.key)}
+                aria-pressed={isActive}
                 className={`px-3 py-1.5 rounded-sm uppercase tracking-wider font-semibold flex items-center gap-1.5 transition-all ${
                   isActive
                     ? 'bg-[#f47558] text-black font-bold'
