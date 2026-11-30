@@ -1,3 +1,6 @@
+// Halaman Riwayat Simulasi
+// Daftar simulasi yang sudah disimpan: bisa difilter, dicari, diurutkan, dan di-export.
+
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -32,6 +35,7 @@ export default function SimulationHistoryPage() {
     exportHistoryReport
   } = useAppContext();
 
+  // state buat pencarian, filter modul, urutan, dan konfirmasi hapus semua
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedModule, setSelectedModule] = useState('all');
   const [sortOrder, setSortOrder] = useState('desc'); // 'desc' | 'asc'
@@ -59,7 +63,7 @@ export default function SimulationHistoryPage() {
     disk: 'text-[#CFA07E] border-[#CFA07E]/30 bg-[#CFA07E]/10'
   };
 
-  // Filtered and sorted records
+  // filter modul + pencarian, lalu diurutkan berdasarkan waktu
   const filteredHistory = useMemo(() => {
     return simulationHistory
       .filter(item => {
@@ -80,7 +84,7 @@ export default function SimulationHistoryPage() {
       });
   }, [simulationHistory, selectedModule, searchQuery, sortOrder]);
 
-  // Statistics
+  // jumlah catatan per modul, buat kartu statistik di atas
   const stats = useMemo(() => {
     return {
       total: simulationHistory.length,
@@ -91,6 +95,7 @@ export default function SimulationHistoryPage() {
     };
   }, [simulationHistory]);
 
+  // hapus semua riwayat, lalu tutup kotak konfirmasi
   const handleClearAll = () => {
     clearSimulationHistory();
     setConfirmClear(false);
