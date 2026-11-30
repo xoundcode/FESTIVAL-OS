@@ -161,6 +161,7 @@ export default function SimulationHistoryPage() {
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Demo</span>
             </button>
+            {/* klik Kosongkan -> muncul konfirmasi dulu, baru hapus */}
             {confirmClear ? (
               <div className="flex items-center gap-1.5 p-1 bg-red-950/40 border border-red-500/40 rounded-sm">
                 <span className="text-[11px] font-mono text-red-400 px-1">Yakin hapus semua?</span>
@@ -310,6 +311,7 @@ export default function SimulationHistoryPage() {
             const Icon = MODULE_ICONS[item.module] || History;
             const badgeClass = MODULE_COLORS[item.module] || 'text-zinc-400 border-white/10 bg-white/5';
             const targetRoute = MODULE_ROUTES[item.module] || '/dashboard';
+             // tanggal ditampilkan dalam format Indonesia
             const dateStr = new Date(item.timestamp).toLocaleString('id-ID', {
               dateStyle: 'medium',
               timeStyle: 'medium'
@@ -364,6 +366,7 @@ export default function SimulationHistoryPage() {
                   {/* Center-Right: Metrics Badge Grid */}
                   {item.metrics && Object.keys(item.metrics).length > 0 && (
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full p-5 bg-[#0E0E10] border border-white/5 rounded-sm">
+                      {/* tiap metrik jadi satu kotak kecil */}
                       {Object.entries(item.metrics).map(([key, val]) => (
                         <div key={key} className="space-y-0.5">
                           <span className="text-[9px] font-mono text-zinc-500 block truncate" title={key}>
