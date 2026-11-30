@@ -187,7 +187,7 @@ export default function PerformanceComparisonPage() {
                 key={tab.key}
                 onClick={() => setActiveModule(tab.key)}
                 aria-pressed={isActive}
-                className={`px-3 py-1.5 rounded-sm uppercase tracking-wider font-semibold flex items-center gap-1.5 transition-all ${
+                className={`px-3 py-1.5 rounded-sm uppercase tracking-wider font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                   isActive
                     ? 'bg-[#f47558] text-black font-bold'
                     : 'bg-[#1b1b1d] text-[#dec0b9] hover:text-[#f5efe6] hover:bg-[#22222a]'
