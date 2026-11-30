@@ -73,7 +73,7 @@ export default function SimulationHistoryPage() {
         const query = searchQuery.toLowerCase().trim();
         const matchesSearch =
           !query ||
-          item.algorithm.toLowerCase().includes(query) ||
+          (item.algorithm || '').toLowerCase().includes(query) ||
           (item.parameters && item.parameters.toLowerCase().includes(query)) ||
           (item.notes && item.notes.toLowerCase().includes(query)) ||
           (item.moduleTitle && item.moduleTitle.toLowerCase().includes(query));
