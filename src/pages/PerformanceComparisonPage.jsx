@@ -408,7 +408,7 @@ export default function PerformanceComparisonPage() {
                         fontSize: '11px',
                         color: '#f5efe6'
                       }}
-                      formatter={(val, name) => [`${val} Faults (${val} kali eviksi)`, name]}
+                      formatter={(val, name) => [`${val} Faults`, name]}
                     />
                     <Bar dataKey="faults" name="Page Faults" radius={[2, 2, 0, 0]}>
                       {memComparisonData.chartData.map(entry => (
