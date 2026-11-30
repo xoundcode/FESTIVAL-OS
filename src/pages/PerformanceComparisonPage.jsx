@@ -151,6 +151,7 @@ export default function PerformanceComparisonPage() {
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+        {/* Tombol unduh laporan benchmark (memanggil handleExportBenchmarkJSON) */}
           <button
             onClick={handleExportBenchmarkJSON}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[#1b1b1d] border border-[#262424] hover:border-[#f47558] text-[#f47558] hover:text-[#f5efe6] font-mono text-xs uppercase tracking-wider transition-colors"
@@ -411,6 +412,7 @@ export default function PerformanceComparisonPage() {
                       formatter={(val, name) => [`${val} Faults`, name]}
                     />
                     <Bar dataKey="faults" name="Page Faults" radius={[2, 2, 0, 0]}>
+                      {/* Warna batang: OPT = hijau, LRU = krem, lainnya = oranye */}
                       {memComparisonData.chartData.map(entry => (
                         <Cell
                           key={entry.algorithm}
