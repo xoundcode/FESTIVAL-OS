@@ -1,3 +1,5 @@
+//Halaman perbandingan performa algoritma CPU, memori, dan disk.
+
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
@@ -25,7 +27,18 @@ import {
   Cell
 } from 'recharts';
 
+// -----------------------------------------------------------------------------
+// Dataset preset untuk benchmark CPU.
+// Setiap proses (penampil festival) punya:
+//   id          : kode proses
+//   name        : nama penampil (analogi proses pada tema festival)
+//   arrivalTime : waktu kedatangan proses
+//   burstTime   : lama waktu CPU yang dibutuhkan
+//   priority    : prioritas proses (dipakai algoritma Priority)
+// -----------------------------------------------------------------------------
+
 const CPU_PRESETS = {
+  // Skenario standar: 5 penampil dengan waktu datang bertahap
   default: [
     { id: 'P1', name: 'Sheila On 7', arrivalTime: 0, burstTime: 6, priority: 2 },
     { id: 'P2', name: 'NOAH', arrivalTime: 2, burstTime: 4, priority: 3 },
@@ -33,6 +46,7 @@ const CPU_PRESETS = {
     { id: 'P4', name: 'Hindia', arrivalTime: 6, burstTime: 3, priority: 4 },
     { id: 'P5', name: 'Reality Club', arrivalTime: 8, burstTime: 5, priority: 2 },
   ],
+  // Skenario padat: proses datang berdekatan (rush hour)
   rush: [
     { id: 'P1', name: 'Sheila On 7', arrivalTime: 0, burstTime: 6, priority: 2 },
     { id: 'P2', name: 'NOAH', arrivalTime: 1, burstTime: 4, priority: 1 },
@@ -40,6 +54,8 @@ const CPU_PRESETS = {
     { id: 'P4', name: 'Hindia', arrivalTime: 3, burstTime: 3, priority: 2 },
     { id: 'P5', name: 'Reality Club', arrivalTime: 4, burstTime: 2, priority: 1 },
   ],
+   // Skenario Convoy Effect: proses sangat panjang datang pertama,
+  // sehingga proses pendek di belakangnya menunggu lama
   convoy: [
     { id: 'P1', name: 'Mega Giant Band', arrivalTime: 0, burstTime: 18, priority: 3 },
     { id: 'P2', name: 'Pocket Indie Trio', arrivalTime: 1, burstTime: 2, priority: 2 },
@@ -51,18 +67,19 @@ const CPU_PRESETS = {
 export default function PerformanceComparisonPage() {
   const { isFestival, labels, showToast } = useAppContext();
 
-  // Active module tab: 'all' | 'cpu' | 'memory' | 'disk'
+  // active module tab: 'all' | 'cpu' | 'memory' | 'disk'
   const [activeModule, setActiveModule] = useState('all');
 
   // CPU Benchmark State
   const [cpuPresetKey, setCpuPresetKey] = useState('default');
   const [cpuQuantum, setCpuQuantum] = useState(2);
 
+  // hitung ulang cuma kalau preset atau quantum berubah
   const cpuComparisonData = useMemo(() => {
     return compareAllAlgorithms(CPU_PRESETS[cpuPresetKey] || CPU_PRESETS.default, cpuQuantum);
   }, [cpuPresetKey, cpuQuantum]);
 
-  // Memory Benchmark State
+  // memory Benchmark State
   const [memPresetKey, setMemPresetKey] = useState('default');
   const [memFrameCount, setMemFrameCount] = useState(4);
   const memComparisonData = useMemo(() => {
@@ -70,14 +87,14 @@ export default function PerformanceComparisonPage() {
     return comparePageReplacement(list, memFrameCount);
   }, [memPresetKey, memFrameCount]);
 
-  // Disk Benchmark State
+  // disk Benchmark State
   const [diskPresetKey, setDiskPresetKey] = useState('default');
   const diskComparisonData = useMemo(() => {
     const p = PRESET_DISK_SCENARIOS[diskPresetKey] || PRESET_DISK_SCENARIOS.default;
     return compareAllDiskAlgorithms(p.requests, p.initialHead, p.direction, p.maxTrack);
   }, [diskPresetKey]);
 
-  // Export full benchmark summary JSON
+  // export full benchmark summary JSON
   const handleExportBenchmarkJSON = () => {
     const payload = {
       title: 'FestivalOS Performance Benchmark Report',
