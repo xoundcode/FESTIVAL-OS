@@ -233,6 +233,7 @@ export default function SimulationHistoryPage() {
             <button
               key={tab.id}
               onClick={() => setSelectedModule(tab.id)}
+              aria-pressed={selectedModule === tab.id}
               className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all ${
                 selectedModule === tab.id
                   ? 'bg-[#F47558] text-[#0E0E10] font-bold shadow-sm'
@@ -251,6 +252,7 @@ export default function SimulationHistoryPage() {
             <input
               type="text"
               placeholder="Cari algoritma, parameter, catatan..."
+              aria-label="Cari riwayat simulasi"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-3 py-1.5 text-xs font-mono bg-[#1B1B1D] border border-white/10 rounded-sm text-[#E6DED5] placeholder-zinc-600 focus:outline-none focus:border-[#F47558]/50"
@@ -259,6 +261,7 @@ export default function SimulationHistoryPage() {
 
           <select
             value={sortOrder}
+            aria-label="Urutkan riwayat"
             onChange={e => setSortOrder(e.target.value)}
             className="px-3 py-1.5 text-xs font-mono bg-[#1B1B1D] border border-white/10 rounded-sm text-zinc-300 focus:outline-none focus:border-[#F47558]/50"
           >
@@ -389,6 +392,7 @@ export default function SimulationHistoryPage() {
                       onClick={() => deleteSimulationHistory(item.id)}
                       className="p-2 text-zinc-500 hover:text-red-400 hover:bg-red-950/20 rounded-sm transition-colors"
                       title="Hapus rekaman ini"
+                      aria-label="Hapus rekaman ini"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
