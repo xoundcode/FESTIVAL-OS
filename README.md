@@ -65,16 +65,15 @@ Setelah itu buka alamat yang muncul di terminal (biasanya `http://localhost:5173
 6. Buka **Pusat Pembelajaran** untuk membaca materi dan mencoba kuis, serta **Pengaturan** untuk backup atau reset data.
 
 ## Anggota Tim
------------------------------------------------------------------------------------------------------------
-|No | Nama                      | NPM          | Peran dan Bagian                                         |
------------------------------------------------------------------------------------------------------------
-| 1 | Oktya Salsabella          | 257006111209 | Perbandingan Performa dan Riwayat Simulasi               |
-| 2 | Rima Anggraeni            | 257006111196 | Modul Disk Scheduling dan Deadlock / Sinkronisasi        |                  
-| 3 | Danar Yusuf Gantika Putra | 257006111190 | Modul CPU Scheduling                                     |
-| 4 | Fahmi Rayhan Muhamad      | 257006111207 | Landing Page dan Dashboard, pembukaan presentasi         |
-| 5 | Muhamad Hanafi El Banjari | 257006111208 | Modul Memory Management                                  |
-| 6 | Ryan Abiella Azhari       | 257006111192 | Pusat Pembelajaran dan Pengaturan, kesimpulan presentasi |
------------------------------------------------------------------------------------------------------------
+
+| No | Nama | NPM | Peran dan Bagian |
+|---|---|---|---|
+| 1 | Oktya Salsabella | 257006111209 | Perbandingan Performa dan Riwayat Simulasi |
+| 2 | Rima Anggraeni | 257006111196 | Modul Disk Scheduling dan Deadlock / Sinkronisasi |
+| 3 | Danar Yusuf Gantika Putra | 257006111190 | Modul CPU Scheduling |
+| 4 | Fahmi Rayhan Muhamad | 257006111207 | Landing Page dan Dashboard, pembukaan presentasi |
+| 5 | Muhamad Hanafi El Banjari | 257006111208 | Modul Memory Management |
+| 6 | Ryan Abiella Azhari | 257006111192 | Pusat Pembelajaran dan Pengaturan, kesimpulan presentasi |
 
 ## Alur Kolaborasi
 Pengerjaan dilakukan lewat branch per anggota dan Pull Request ke `main`. Tidak ada push langsung ke `main`.
