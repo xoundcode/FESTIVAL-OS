@@ -10,6 +10,13 @@ Konsep Sistem Operasi sering terasa abstrak. FestivalOS menjelaskannya lewat cer
 
 Aplikasi punya dua mode tampilan: **mode Festival** (istilah bertema festival) dan **mode OS** (istilah teknis standar).
 
+## Demo
+
+| | Tautan |
+|---|---|
+| Aplikasi web | [LINK_WEB_DI_SINI](LINK_WEB_DI_SINI) |
+| Video demo | [LINK_VIDEO_DI_SINI](LINK_VIDEO_DI_SINI) |
+
 ## Fitur dan Modul
 
 | Modul | Isi |
@@ -31,7 +38,20 @@ Aplikasi punya dua mode tampilan: **mode Festival** (istilah bertema festival) d
 - Recharts (grafik)
 - Lucide React (ikon)
 
-## Cara Instalasi
+## Cara Menggunakan Lewat Web
+Tidak perlu instalasi. Cukup ikuti langkah berikut:
+
+1. Buka aplikasi di browser: [LINK_WEB_DI_SINI](LINK_WEB_DI_SINI)
+2. Dari **Landing Page**, klik tombol masuk menuju **Dashboard**.
+3. Pilih modul yang ingin dicoba: CPU Scheduling, Memory Paging, Disk Scheduling, atau Deadlock dan Sinkronisasi.
+4. Ubah input simulasi, pilih algoritma, lalu jalankan dan amati visualisasinya.
+5. Lihat hasil di **Riwayat Simulasi** dan **Perbandingan Performa**.
+6. Tonton video demo untuk panduan singkat: [LINK_VIDEO_DI_SINI](LINK_VIDEO_DI_SINI)
+
+> Disarankan memakai browser versi terbaru (Chrome, Edge, atau Firefox) di laptop atau PC.
+
+## Cara Instalasi (Lokal)
+Bagian ini untuk menjalankan proyek di komputer sendiri, misalnya untuk pengembangan.
 
 **Yang dibutuhkan:**
 - [Node.js](https://nodejs.org) (versi LTS)
