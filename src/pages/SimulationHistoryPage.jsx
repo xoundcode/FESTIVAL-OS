@@ -234,7 +234,7 @@ export default function SimulationHistoryPage() {
               key={tab.id}
               onClick={() => setSelectedModule(tab.id)}
               aria-pressed={selectedModule === tab.id}
-              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all ${
+              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all cursor-pointer ${
                 selectedModule === tab.id
                   ? 'bg-[#F47558] text-[#0E0E10] font-bold shadow-sm'
                   : 'bg-[#1B1B1D] text-zinc-400 hover:text-[#E6DED5] hover:bg-white/5 border border-white/5'
