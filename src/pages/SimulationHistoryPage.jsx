@@ -23,25 +23,7 @@ import {
 } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 
-export default function SimulationHistoryPage() {
-  const {
-    isFestival,
-    simulationHistory,
-    deleteSimulationHistory,
-    clearSimulationHistory,
-    resetToDefaultHistory,
-    exportHistoryJSON,
-    exportHistoryCSV,
-    exportHistoryReport
-  } = useAppContext();
-
-  // state buat pencarian, filter modul, urutan, dan konfirmasi hapus semua
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedModule, setSelectedModule] = useState('all');
-  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' | 'asc'
-  const [confirmClear, setConfirmClear] = useState(false);
-
-  // Module filter mapping
+  // ikon, rute, dan warna tiap modul
   const MODULE_ICONS = {
     cpu: Cpu,
     memory: Layers,
@@ -62,6 +44,26 @@ export default function SimulationHistoryPage() {
     deadlock: 'text-amber-400 border-amber-500/30 bg-amber-500/10',
     disk: 'text-[#CFA07E] border-[#CFA07E]/30 bg-[#CFA07E]/10'
   };
+
+export default function SimulationHistoryPage() {
+  const {
+    isFestival,
+    simulationHistory,
+    deleteSimulationHistory,
+    clearSimulationHistory,
+    resetToDefaultHistory,
+    exportHistoryJSON,
+    exportHistoryCSV,
+    exportHistoryReport
+  } = useAppContext();
+
+  // state buat pencarian, filter modul, urutan, dan konfirmasi hapus semua
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedModule, setSelectedModule] = useState('all');
+  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' | 'asc'
+  const [confirmClear, setConfirmClear] = useState(false);
+
+
 
   // filter modul + pencarian, lalu diurutkan berdasarkan waktu
   const filteredHistory = useMemo(() => {
