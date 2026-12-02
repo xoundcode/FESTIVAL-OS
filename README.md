@@ -14,8 +14,8 @@ Aplikasi punya dua mode tampilan: **mode Festival** (istilah bertema festival) d
 
 | | Tautan |
 |---|---|
-| Aplikasi web | [LINK_WEB_DI_SINI](LINK_WEB_DI_SINI) |
-| Video demo | [LINK_VIDEO_DI_SINI](LINK_VIDEO_DI_SINI) |
+| Aplikasi web | https://festivalos-app.vercel.app/ |
+| Video demo | https://youtu.be/KoZP8r2_kCI |
 
 ## Fitur dan Modul
 
