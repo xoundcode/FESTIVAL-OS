@@ -77,6 +77,14 @@ const PRESET_DATASETS = {
     { id: 'P3', name: 'Star Headliner X', arrivalTime: 3, burstTime: 6, priority: 1 },
     { id: 'P4', name: 'Support Act Neo', arrivalTime: 5, burstTime: 4, priority: 2 },
   ],
+  lineup6: [
+    { id: 'P1', name: 'Band A', arrivalTime: 0, burstTime: 8, priority: 3 },
+    { id: 'P2', name: 'Band B', arrivalTime: 1, burstTime: 4, priority: 1 },
+    { id: 'P3', name: 'Band C', arrivalTime: 2, burstTime: 9, priority: 4 },
+    { id: 'P4', name: 'Band D', arrivalTime: 3, burstTime: 5, priority: 2 },
+    { id: 'P5', name: 'Band E', arrivalTime: 4, burstTime: 2, priority: 4 },
+    { id: 'P6', name: 'Band F', arrivalTime: 5, burstTime: 6, priority: 3 },
+  ],
   equal: [
     { id: 'P1', name: 'Stage Act Alpha', arrivalTime: 0, burstTime: 4, priority: 2 },
     { id: 'P2', name: 'Stage Act Beta', arrivalTime: 1, burstTime: 4, priority: 2 },
@@ -218,7 +226,8 @@ export default function CpuSchedulerPage() {
     const at = Math.min(30, Math.max(0, parseInt(newAT, 10) || 0));
     const bt = Math.min(30, Math.max(1, parseInt(newBT, 10) || 1));
     const prio = Math.min(4, Math.max(1, parseInt(newPriority, 10) || 1));
-    const nextIndex = processes.length + 1;
+    const maxId = processes.reduce((m, p) => Math.max(m, parseInt(String(p.id).replace(/\D/g, ''), 10) || 0), 0);
+    const nextIndex = maxId + 1;
     const name = newName.trim() || `${isFestival ? 'Band' : 'Process'} ${nextIndex}`;
 
     const newProc = {
@@ -726,6 +735,12 @@ export default function CpuSchedulerPage() {
                   className="px-2.5 py-1 rounded-sm bg-[#201f21] border border-[#262424] hover:border-[#f47558] text-[#dec0b9] hover:text-[#f5efe6] font-mono text-[11px] transition-all"
                 >
                   Headliner Jump
+                </button>
+                <button
+                  onClick={() => handleLoadPreset('lineup6')}
+                  className="px-2.5 py-1 rounded-sm bg-[#201f21] border border-[#262424] hover:border-[#f47558] text-[#dec0b9] hover:text-[#f5efe6] font-mono text-[11px] transition-all"
+                >
+                  Lineup 6 Band
                 </button>
                 <button
                   onClick={() => handleLoadPreset('equal')}
