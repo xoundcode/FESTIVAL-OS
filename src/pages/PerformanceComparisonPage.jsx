@@ -38,6 +38,14 @@ import {
 // -----------------------------------------------------------------------------
 
 const CPU_PRESETS = {
+    lineup6: [
+    { id: 'P1', name: 'Band A', arrivalTime: 0, burstTime: 8, priority: 3 },
+    { id: 'P2', name: 'Band B', arrivalTime: 1, burstTime: 4, priority: 1 },
+    { id: 'P3', name: 'Band C', arrivalTime: 2, burstTime: 9, priority: 4 },
+    { id: 'P4', name: 'Band D', arrivalTime: 3, burstTime: 5, priority: 2 },
+    { id: 'P5', name: 'Band E', arrivalTime: 4, burstTime: 2, priority: 4 },
+    { id: 'P6', name: 'Band F', arrivalTime: 5, burstTime: 6, priority: 3 },
+  ],
   // Skenario standar: 5 penampil dengan waktu datang bertahap
   default: [
     { id: 'P1', name: 'Sheila On 7', arrivalTime: 0, burstTime: 6, priority: 2 },
@@ -235,6 +243,7 @@ export default function PerformanceComparisonPage() {
                   <option value="default" className="bg-[#141417]">Standar Festival (5 Penampil)</option>
                   <option value="rush" className="bg-[#141417]">Rush Hour (Padat)</option>
                   <option value="convoy" className="bg-[#141417]">Convoy Effect (Heavy 1st)</option>
+                  <option value="lineup6" className="bg-[#141417]">Lineup 6 Band (Laporan)</option>
                 </select>
               </div>
 
